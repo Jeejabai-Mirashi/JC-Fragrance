@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Auth UI</title>
+    <style>
+        body{
+     background-color:black;
+     background-image:url(login2.jpg);
+      }
+       input[type="text"],
+       input[type="email"],
+       input[type="password"],
+       input[type="tel"] {
+         width: 90%;
+         padding: 10px;
+         margin: 10px 0 20px 0;
+         border: 2px solid gold;
+         border-radius: 5px;
+         color:black;
+       }
+
+       button {
+         width: 100%;
+         padding: 10px;
+         background: #007bff;
+         color: white;
+         border: none;
+         border-radius: 5px;
+         cursor: pointer;
+       }
+
+       button:hover {
+         background: #0056b3;
+       }
+
+       .link {
+         text-align: center;
+         margin-top: 20px;
+         font-size:25px;
+       }
+
+       .link a {
+         color: #007bff;
+         text-decoration: none;
+       }
+
+       .hidden {
+         display: none;
+       }
+
+       .error {
+         color: red;
+         font-size: 14px;
+         text-align: center;
+       }
+
+       .success {
+         color:white;
+         text-align: center;
+         font-size:35px;
+
+       }
+        .a{
+        color:gold;
+        background-color:black;
+        width:500px;
+        margin:50px auto;
+        padding:30px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+        background-image:url(ogin.jp);
+        }
+        .b{
+        text-align:center;
+        font-size:50px;
+        color:gold;
+
+        }
+        .c{
+        color:#15fe73d8de;
+        background-color:black;
+        width:1000px;
+        height:500px;
+        margin:50px auto;
+        padding:30px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+        background-image:url(login.jp);
+        }
+        h1{
+        color:white;
+        font-size:70px;
+        text-align:center;
+        margin-top:60px;
+        }
+        .container{
+        width:10%;
+        background-color:white;
+        color:black;
+        height:30px;
+        font-size:20px;
+        }
+        .container a{
+        color:black;
+        margin:20px;
+        }
+
+    </style>
+</head>
+<body>
+<h1>JC Fragrance</h1>
+<div class="container">
+
+    <a href="homepage.html">⬅ Back to Products</a>
+</div>
+
+<!-- Sign Up Page -->
+<div class="a" id="signupPage">
+    <h2 class="b">Sign Up</h2>
+    <input type="text" id="firstName" placeholder="First Name" required>
+    <input type="text" id="lastName" placeholder="Last Name" required>
+    <input type="email" id="signupEmail" placeholder="Email" required>
+    <input type="tel" id="contact" placeholder="Contact Number" required>
+    <input type="password" id="signupPassword" placeholder="Password" required>
+    <button onclick="goToLogin()" style="width:50%">Submit</button>
+    <div class="link">
+        Already have an account? <a href="#" onclick="showLogin()">Login</a>
+    </div>
+</div>
+
+<!-- Login Page -->
+<div class="a  hidden" id="loginPage">
+    <h2 class="b">Login</h2>
+    <input type="text" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <div class="error" id="loginError"></div>
+    <div class="link">
+        Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a>
+    </div>
+</div>
+
+<!-- Home Page -->
+<div class="c hidden" id="homePage">
+    <h2 class="b">Welcome to JC Fragrance</h2>
+    <p class="success">You have successfully logged in.</p>
+    <div class="link">
+        <a href="homepage.html" onclick="showLogin()" style="color:skyblue">Logout</a>
+    </div>
+</div>
+<script>
+    // Show/Hide Pages
+    function showSignup() {
+      document.getElementById('signupPage').classList.remove('hidden');
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('loginError').textContent = "";
+    }
+
+    function showLogin() {
+      document.getElementById('signupPage').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('homePage').classList.add('hidden');
+      document.getElementById('loginError').textContent = "";
+    }
+
+    function goToLogin() {
+      alert("Sign Up Successful! Now login.");
+      showLogin();
+    }
+
+    function login() {
+      // Fake login logic
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      // Just a simple demo: if email and password are not empty
+      if (email !== "" && password !== "") {
+        document.getElementById('signupPage').classList.add('hidden');
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('homePage').classList.remove('hidden');
+      } else {
+        document.getElementById('loginError').textContent = "Invalid email or password. Please try again.";
+      }
+    }
+</script>
+
+</body>
+</html>

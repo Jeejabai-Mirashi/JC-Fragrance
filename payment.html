@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment | JC Fragrance</title>
+    <style>
+        body{font-family:Arial;background:#f2f2f2}
+        .box{
+         background:#fff;max-width:400px;margin:60px auto;
+         padding:20px;border-radius:8px;text-align:center
+        }
+        button{
+         background:#000;color:#fff;padding:10px;
+         border:none;width:100%;margin-top:10px;border-radius:5px
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Select Payment</h2>
+
+    <button onclick="confirm()">💵 Cash on Delivery</button>
+    <button onclick="confirm()">💳 Online Payment</button>
+</div>
+
+<script>
+    function confirm(){
+     window.location.href="order-confirmation.html";
+    }
+</script>
+</body>
+</html>

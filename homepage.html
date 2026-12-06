@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>homepage</title>
+    <style>
+        body { margin:0; background:black; color:#fff; font-family:Arial; }
+      .navbar {
+    border-bottom: 1px solid #333;
+    height:300px;
+
+    }
+    nav ul
+            {
+            display:flex;
+            list-style: none;
+            gap: 10px;
+            margin:auto;
+            }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            padding-left:180px;
+            margin:auto;
+           }
+          h1{
+        color:white;
+        text-align:center;
+        font-size:60px;
+
+        text:bold;
+        line-height:10px;
+        padding:10px;
+        }
+        h3{
+        color:white;
+        font-size:30px;
+        font-style:italic;
+        text-align:center;
+        }
+        .je{
+        display:flex;
+        }
+        .m{
+        margin-left:250px;}
+        .hyper { width:90%; margin:auto; padding:20px; }
+
+        #searchBox {
+        width:30%;border-radius:15px;
+        border-color:5px solid white;
+        height:30px;
+        }
+         .s{
+        display:flex;
+        }
+        .sec{
+        background-color:white;
+        margin:auto;
+        }
+        /* Hero Section */
+.hero-section {
+    background-image: url(home.jpg); /* Replace with your hero image */
+    background-size: 60%;
+    background-position: center;
+    height: 700px; /* Adjust height as needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+.shop-now-btn {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 12px 30px;
+    font-size: 1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.shop-now-btn:hover {
+    background-color: #fff;
+    color: #0d0d0d;
+        }
+        .po{
+        background-color:gray;
+
+        }
+        .footer {
+    background: #111;
+    color: #fff;
+    padding: 25px 10px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    }
+.footer-box {
+    width: 250px;
+    margin: 10px;
+}
+
+.footer-box h3 {
+    color: #ff9800;
+    margin-bottom: 10px;
+}
+
+.footer-box p, .footer-box a {
+    font-size: 14px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    color: #ff9800;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 10px;
+    font-size: 13px;
+    border-top: 1px solid #333;
+    margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+<header class="navbar">
+<div class="je">
+    <div>
+        <img src="logo1.jpg" alt="logo" style="width:90px;padding-left:20px;padding-top:10px">
+    </div>
+    <div class="m">
+        <h1>WELCOME TO JC FRAGRANCE</h1>
+        <h3> 'Where Passion Meets Fragrance'</h3>
+    </div>
+</div>
+<div class="hyper">
+    <nav>
+        <ul>
+            <li><a href="homepage.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT </a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="product.html"> PRODUCTS</a></li>
+            <li><a href="login.html">LOGIN</a></li>
+        </ul>
+    </nav>
+</div>
+
+</header>
+<div class="product-container" id="productSection">
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>DISCOVER YOUR ESSENCE</h1>
+                <p>Timeless Scents for the Modern Soul</p>
+                <a href="product.html">
+                    <button class="shop-now-btn" href="product.html">SHOP NOW</button>
+                </a>
+            </div>
+        </section>
+    </main>
+</div>
+<div style="background-color:#111">
+    <main>
+        <section class="mi"style="background-color:black;padding-top:50px;width:60%;margin:auto;border-radius:90px;border:2px solid white;">
+            <h1>OUR EXCLUSIVE COLLECTIONS</h1>
+
+            <div style="width:100%;padding-left:30px;">
+                <ul style="display:flex;text-align:center;color:gold;">
+                    <li>
+                        <img src="mens.jpg" style="width:40%;border-color:gold">
+                        <div class="b"style="margin-top:10px">
+                            <a href="mens.html">
+                                <button class="shop-now-btn" >SHOP NOW</button>
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="womens.jpg" style="width:40%;">
+                        <div class="b">
+                            <a href="womens.html">
+                                <button class="shop-now-btn">SHOP NOW</button>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</div>
+<div class="n">
+    <main>
+
+            <section class="d"style="background-color:black">
+                <div style="padding:50px;background-image:url(offer3.jpg);
+                 width:60%;height:500px;background-size:cover;margin:auto;border-radius:30px;border:5px solid white;margin-top:30px;">
+                <h1 style="color:gold;font-size:45px;">EXCLUSIVE FRAGRANCE OFFERS</h1>
+                <h3 style="color:gold">Unwrapur Scent Story</h3>
+                <div style="padding-top:30%;padding-left:40%;">
+                    <a href="offer.html">
+                        <button class="shop" style="background-color:black;color:gold;height:50px;">SHOP NOW & SAVE UTO 30%</button>
+                    </a>
+                </div>
+                </div>
+            </section>
+
+    </main>
+</div>
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>JC Fragrance</h3>
+            <p>"Thank you for being a part of JC Fragrance".</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <p><a href="homepage.html">Home</a></p>
+            <p><a href="product.html">Products</a></p>
+            <p><a href="offer.html">Offers</a></p>
+            <p><a href="contact.html">Contact</a></p>
+            <p><a href="mens.html">Men's perfumes</a></p>
+            <p><a href="womens.html">Women's perfumes</a></p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Email: jc@gmail.com</p>
+            <p>Phone: ‪+91 9876543210‬</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 | all rights reserved
+    </div>
+</footer>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - JC Fragrance</title>
+
+    <style>
+        body { background:#000;  font-family:Arial; }
+        h1 { text-align:center; border-bottom:2px solid #fff; padding-bottom:10px;
+        color:white;}
+
+        .container{
+        width:10%;
+        background-color:white;
+        color:black;
+        height:30px;
+        font-size:20px;
+        }
+        .container a{
+        color:black;
+        margin:20px;
+        }
+
+
+        .box {
+            background:white; padding:20px; border:1px solid #fff;
+            border-radius:8px; margin-top:20px;
+            color:black;width:50%;margin:auto;
+        }
+
+        input { width:80%; padding:20px;border-radius:15px;
+            background:#000; color:black; border:1px solid #fff;margin:auto;
+        }
+
+        .btn {
+            background:black; color:gray; padding:20px; width:50%;
+            border:5px dashed gray; cursor:pointer; font-weight:bold; margin-left:200px;margin-top:10px;
+            border-radius:15px;border:repeated;
+        }
+        a { color:#fff; }
+        }
+       .me{
+       margin:20px;
+       }
+
+    </style>
+</head>
+<body>
+
+<h1>Checkout</h1>
+
+<div class="container">
+
+    <a href="mens.html">⬅ Back to Products</a>
+</div>
+<div class="me" >
+    <div class="box" style="margin-top:20px;">
+        <h2>Your Cart</h2>
+        <div id="cartList">Loading...</div>
+        <h3>Total: ₹<span id="total">0</span></h3>
+    </div><br><br>
+
+    <div class="box">
+        <h2 style="tex-align:center">Payment Method</h2>
+        <label><input type="radio" name="pay" value="Online Payment" checked> Online Payment</label><br>
+        <label><input type="radio" name="pay" value="Cash on Delivery"> Cash on Delivery</label>
+    </div><br><br>
+</div>
+
+<div class="box">
+    <h2>Shipping Details</h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="address" placeholder="Full Address">
+    <input type="text" id="phone" placeholder="Phone Number">
+
+    <button class="btn" onclick="placeOrder()"  href="s.html">Place Order</button>
+</div>
+
+</div>
+
+<script>
+    // LOAD CART
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    let list = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        list += item.name + " - ₹" + item.price + "<br>";
+        total += item.price;
+    });
+
+    document.getElementById("cartList").innerHTML = list || "Cart is empty.";
+    document.getElementById("total").innerText = total;
+
+    // PLACE ORDER
+    function placeOrder() {
+        let name = document.getElementById("name").value;
+        let address = document.getElementById("address").value;
+        let phone = document.getElementById("phone").value;
+
+        if (!name || !address || !phone) {
+            alert("Please fill all details.");
+            return;
+        }
+
+        localStorage.removeItem("cart");
+        window.location = "s.html";
+    }
+</script>
+
+</body>
+</html>

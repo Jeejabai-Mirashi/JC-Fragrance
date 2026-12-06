@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout | JC Fragrance</title>
+    <style>
+        body{font-family:Arial;background:#f2f2f2}
+        .box{
+         background:#fff;max-width:500px;margin:50px auto;
+         padding:20px;border-radius:8px
+        }
+        input,textarea,select{
+         width:100%;padding:8px;margin:8px 0
+        }
+        button{
+         background:#000;color:#fff;padding:10px;
+         border:none;width:100%;border-radius:5px
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Checkout</h2>
+
+    <input placeholder="Full Name" required>
+    <input placeholder="Mobile Number" required>
+    <textarea placeholder="Delivery Address"></textarea>
+
+    <select id="payment">
+        <option>Cash on Delivery</option>
+        <option>Online Payment</option>
+    </select>
+
+    <p><b>Total:</b> ₹<span id="total"></span></p>
+
+    <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+    document.getElementById("total").innerText=
+     localStorage.getItem("orderTotal")||0;
+
+    function placeOrder(){
+     window.location.href="payment.html";
+    }
+</script>
+</body>
+</html>

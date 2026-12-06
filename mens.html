@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JC Fragrance - Products</title>
+
+    <style>
+        body { margin:0; background:#000; color:#fff; font-family:Arial; }
+.navbar {
+    border-bottom: 1px solid #333;
+    height:300px;
+
+    }
+    nav ul
+            {
+            display:flex;
+            list-style: none;
+            gap: 10px;
+            margin:auto;
+            }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            padding-left:150px;
+            margin:auto;
+           }
+          h1{
+        color:white;
+        text-align:center;
+        font-size:60px;
+
+        text:bold;
+        line-height:10px;
+        padding:10px;
+        }
+        h3{
+        color:white;
+        font-size:30px;
+        font-style:italic;
+        text-align:center;
+        }
+        .je{
+        display:flex;
+        }
+        .m{
+        margin-left:250px;}
+        .hyper { width:90%; margin:auto; padding:20px; }
+
+        #searchBox {
+        width:30%;border-radius:15px;
+        border-color:5px solid white;
+        height:30px;
+        }
+        .section-title {
+            padding:10px;
+            color:black;
+           text-align:center;
+           background-color:white;
+           width:100%;
+           font-style:italic;
+           font-size:50px;
+           text-decoration:underline;
+        }
+        .product-grid {
+            display:grid;
+            grid-template-columns: repeat(4,1fr);
+            gap:20px;
+            padding:10px;
+            margin-left:100px;
+            margin-right:100px;
+        }
+
+        .product {
+            background:#111;
+            padding:15px;
+            border-radius:8px;
+            text-align:center;
+            border:1px solid #fff;
+        }
+
+        .product img {
+            width:100%;
+            height:230px;
+            object-fit:cover;
+            border:1px solid #fff;
+            border-radius:6px;
+        }
+
+        .btn {
+            width:100%;
+            background:#fff;
+            color:#000;
+            padding:10px;
+            border:0;
+            cursor:pointer;
+            font-weight:bold;
+            margin-top:10px;
+        }
+
+        .btn:hover { background:#ccc; }
+
+        .top{
+            text-align:right;
+            margin-left:1200px;
+            margin-right:20px;
+            width:30%;
+            margin-bottom:90px;
+        }
+
+        .top a {
+            color:#fff;
+            text-decoration:none;
+            border:1px solid #fff;
+            padding:8px 16px;
+            border-radius:5px;
+        }
+        .s{
+        display:flex;
+        }
+        .sec{
+        background-color:white;
+        margin:auto;
+        }
+         .c{
+        width:10%;
+        background-color:white;
+        color:black;
+        height:30px;
+        font-size:20px;
+        }
+        .c a{
+        color:black;
+        margin:20px;
+        color:Purple;
+        }
+
+    </style>
+</head>
+<body>
+<header class="navbar">
+<div class="je">
+    <div>
+        <img src="logo1.jpg" alt="logo" style="width:90px;padding-left:20px;padding-top:10px">
+    </div>
+    <div class="m">
+        <h1>WELCOME TO JC FRAGRANCE</h1>
+        <h3> 'Where Passion Meets Fragrance'</h3>
+    </div>
+</div>
+<div class="hyper">
+    <nav>
+        <ul>
+            <li><a href="homepage.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT </a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href=""> PRODUCTS</a></li>
+            <li><a href="login.html">LOGIN</a></li>
+        </ul>
+    </nav>
+</div>
+<div class="s">
+
+    <label for="searchBox" style="font-size:15px;font-style=italic;margin:10px;">Search Perfumes</label>
+    <input type="text" id="searchBox" onkeyup="searchProducts()" placeholder="Search perfume...">
+
+    <div class="top" style="">
+        <a href="checkoutmen.html"><img src="checkout.jpg" width="30px" height="20px"></a>
+    </div>
+</div>
+</header>
+
+<div class="section-title">
+    <div class="c">
+
+        <a href="homepage.html">⬅ Back to Home</a>
+    </div>
+<h2 class="section-title">Men's Perfumes</h2>
+</div>
+<div class="sec">
+
+    <div class="product-grid" id="menList"></div>
+</div>
+
+<script>
+    // ---------------- PRODUCTS ----------------
+    const menProducts = [
+        {name:"Mystic Amber", price:1499, img:"p1.jpg"},
+        {name:"Sapphire Breeze", price:1299, img:"p2.jpg"},
+        {name:"Night Eclipse", price:1799, img:"p3.jpg"},
+        {name:"Velvet Smoke", price:1599, img:"p5.jpg"},
+        {name:"Silver Storm", price:1399, img:"p6.jpg"},
+        {name:"Cedar Rush", price:1499, img:"p9.jpg"},
+        {name:"Thunder Black", price:1699, img:"p12.jpg"},
+        {name:"Emerald Musk", price:1399, img:"p14.jpg"},
+        {name:"Urban Steel", price:1499, img:"p17.jpg"},
+        {name:"Blaze Fire", price:1599, img:"p20.jpg"},
+        {name:"Wild Forest", price:1699, img:"p22.jpg"},
+        {name:"Titan Chrome", price:1899, img:"p24.jpg"},
+
+        {name:"Royal Ember", price:1599, img:"m1.jpg"},
+        {name:"Black Cedar", price:1399, img:"m2.jpg"},
+        {name:"Shadow Noir", price:1799, img:"m3.jpg"},
+        {name:"Arctic Wave", price:1299, img:"m4.jpg"},
+        {name:"Platinum Musk", price:1699, img:"m5.jpg"},
+        {name:"Tiger Flame", price:1499, img:"m6.jpg"},
+        {name:"Spice Legend", price:1499, img:"m7.jpg"},
+        {name:"Silver Night", price:1399, img:"m8.jpg"},
+        {name:"Bold Legend", price:1799, img:"m9.jpg"},
+        {name:"Majestic Pine", price:1399, img:"m10.jpg"},
+        {name:"Wild Ocean", price:1299, img:"m11.jpg"},
+        {name:"Storm Fire", price:1699, img:"m12.jpg"},
+        {name:"Sandal Glow", price:1499, img:"m13.jpg"},
+        {name:"Royal Spice", price:1599, img:"m14.jpg"},
+        {name:"Coffee Rush", price:1399, img:"m15.jpg"},
+    ];
+
+
+
+    // ---------------- DISPLAY ----------------
+    function showProducts(id, list) {
+        document.getElementById(id).innerHTML = list.map(p => `
+            <div class="product">
+                <img src="${p.img}">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button class="btn" onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
+            </div>
+        `).join('');
+    }
+
+    showProducts("menList", menProducts);
+    showProducts("womenList", womenProducts);
+
+    // ---------------- SEARCH ----------------
+    function searchProducts() {
+        let key = document.getElementById("searchBox").value.toLowerCase();
+        showProducts("menList", menProducts.filter(p=>p.name.toLowerCase().includes(key)));
+        showProducts("womenList", womenProducts.filter(p=>p.name.toLowerCase().includes(key)));
+    }
+
+    // ---------------- CART SAVE ----------------
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        cart.push({name, price});
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Added to Cart!");
+    }
+</script>
+
+</body>
+</html>
